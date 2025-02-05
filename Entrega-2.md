@@ -1,4 +1,4 @@
-# Entrega 2
+Bienvenidos a la documentación de la entrega 2
 
 # Parte 1: Identificación de requerimientos de calidad
 
