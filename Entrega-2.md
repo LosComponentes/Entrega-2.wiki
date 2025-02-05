@@ -5,7 +5,7 @@
 Durante el desarrollo de SaludTech en los Alpes, la calidad del sistema es un elemento crucial debido al carácter médico de la información y la expansión mundial del proyecto. Para asegurar un sistema seguro, eficaz y fiable, se han determinado tres características de calidad esenciales, en concordancia con los propósitos empresariales y las normativas de privacidad.
 
 | Atributo de Calidad | Prioridad | Descripción | Justificación |
-| --- | --- | --- |
+| --- | --- | --- | ---|
 | Seguridad/Confidencialidad | H | Garantiza la protección de datos médicos sensibles mediante anonimización de imágenes y metadatos y control de accesos | Es fundamental para acatar normativas como la HIPAA y la GDPR, previniendo accesos no permitidos y asegurando la privacidad de los pacientes. La seguridad es esencial para funcionar en mercados con regulaciones rigurosas (por ejemplo, Estados Unidos) |
 | Escalabilidad | MH | Permite que el sistema maneje grandes volúmenes de imágenes médicas y metadatos sin degradar su rendimiento ("en promedio un centro de salud puede prover 
 4TB, donde algunos rozan en las cientos de terabytes") |  Debido a que los centros sanitarios pueden producir terabytes de imágenes médicas, la infraestructura necesita soportar un procesamiento y almacenamiento eficaz, ajustándose a diversos tipos de carga |
