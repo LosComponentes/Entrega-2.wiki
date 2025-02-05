@@ -14,6 +14,11 @@ Durante el desarrollo de SaludTech en los Alpes, la calidad del sistema es un el
 * **Escalabilidad:** Un solo hospital genera 4TB de imágenes, por lo que el sistema debe manejar millones de imágenes de múltiples centros sin problemas.
 * **Interoperabilidad:** La plataforma debe poder integrarse con infraestructuras locales y servicios en la nube, evitando silos de datos y mejorando la adopción por parte de los hospitales.
 
+### Árbol de utilidad
+
+![Atributos de calidad](https://github.com/user-attachments/assets/74b7e43b-6acb-4ecd-b81d-4349e1b76162)
+
+Template de: https://www.studocu.com/cl/document/duoc-uc/arquitectura-de-software/arbol-de-utilidad/83300105
 
 # Parte 2: Documentación de punto de vista de contexto
 
