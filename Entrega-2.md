@@ -24,3 +24,11 @@ Template de: https://www.studocu.com/cl/document/duoc-uc/arquitectura-de-softwar
 
 
 # Parte 3: Documentación de punto de vista de funcional
+
+## Diagrama Componentes&Conector C&C
+
+### Decisiones de diseño y descripción 
+
+
+
+# Parte 4: Documentación de punto de vista de información
