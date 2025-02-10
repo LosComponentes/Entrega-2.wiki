@@ -27,7 +27,40 @@ Template de: https://www.studocu.com/cl/document/duoc-uc/arquitectura-de-softwar
 
 ## Diagrama Componentes&Conector C&C
 
+[Diagrama Funcional C C (1)](https://github.com/user-attachments/assets/6eebdc6e-6211-4d4e-bdf8-f2d4697ed9d7)
+
 ### Decisiones de diseño y descripción 
+
+* En este punto de vista funcional se describe la interacción entre los diferentes servicios del sistema SaludTech de los Alpes (STA). El diagrama muestra cómo los servicios se conectan entre sí, utilizando diferentes patrones de comunicación como Comando, Pub/Sub, Adaptadores (ADP) y Capa de Anticorrupción (ACL) para garantizar que los servicios operen de manera eficiente y segura. A continuación, se describe el modelo y las decisiones de diseño, patrones usados y puntos de sensibilidad.
+* Este diagrama de Componente & Conector (C&C) describe los componentes en tiempo de ejecución del sistema, detallando cómo interactúan entre sí los servicios que gestionan el proceso de carga de datos, anonimización, procesamiento de imágenes, entrenamiento de modelos de IA y la administración de cuentas de usuario.
+* La nube privada actúa como el centro de almacenamiento y procesamiento de datos. Desde la creación del ambiente en la nube hasta la carga de datos, todos los datos pasan por este centro para ser procesados antes de ser utilizados para el entrenamiento de IA o la disposición de imágenes.
+  * Servicios de Procesamiento de Datos: Se incluyen servicios como anonimización de datos, carga de datos a la nube, y mapeo de datos que garantizan que los datos estén preparados para su uso y sean seguros. Que se cuenta como el servicio de Data Partneship. 
+  * Servicios de Entrenamiento (Desarrollo) de IA: Estos servicios incluyen la ejecución de pipelines para entrenar modelos de IA utilizando los datos procesados. Estos modelos luego se estructuran para ser utilizados o almacenados en otros servicios.
+  * Servicios de Gestión de Suscripciones y Administración de Cuentas: Los servicios que gestionan los permisos de los usuarios, la creación de sus cuentas y las suscripciones a los diferentes planes.
+* Como se puede apreciar, la comunicación está totalmente dirigida por los eventos, lo que hace que los servicios estén extremadamente interconectados entre sí. Las interfaces de petición/respuesta se utilizan únicamente para la consulta de datos síncrona, mientras que los tópicos de órdenes y eventos representan el fundamento de nuestra interacción en el sistema. 
+* A través de esta arquitectura, contamos con un sistema altamente escalable y también altamente flexible, ya que posibilita que diferentes equipos puedan efectuar modificaciones de manera independiente sin perjudicar otros servicios. También es importante considerar que los distintos servicios disponen de adaptadores y ACLs para prevenir la contaminación en los dominios de cada servicio.
+
+**Patrones Usados y Justificación:**
+1. Comando (Request/Reply):
+* Uso: Se utiliza para interacciones que requieren una respuesta inmediata y son síncronas. Ejemplos incluyen la creación del ambiente en la nube, la carga de datos a la nube, y la gestión de cuentas de usuario.
+* Justificación: Estos servicios necesitan asegurar que la acción solicitada se haya completado antes de proceder con la siguiente operación. El Request/Reply permite garantizar que la respuesta sea recibida antes de continuar con el flujo de trabajo.
+2. Pub/Sub (Publicador/Subscriptor):
+* Uso: Se utiliza en el procesamiento de imágenes y el entrenamiento de modelos de IA. Los eventos, como "Datos anonimizados" o "Modelo entrenado", se publican y otros servicios que se suscriben a estos eventos realizan acciones en consecuencia.
+* Justificación: Este patrón permite una comunicación desacoplada y asíncrona, lo que facilita la escalabilidad y flexibilidad del sistema. Los servicios no necesitan esperar a que el servicio anterior complete su operación, sino que simplemente reaccionan a los eventos que se publican.
+3. Adaptador (ADP):
+* Uso: El adaptador se utiliza cuando el sistema necesita interactuar con sistemas externos (por ejemplo, sistemas de almacenamiento de datos como Google Drive, Dropbox, u otros sistemas que gestionan imágenes médicas). Los adaptadores transforman los datos en un formato que el sistema STA pueda entender y procesar.
+* Justificación: Los adaptadores permiten que el sistema STA integre diversos sistemas externos sin necesidad de modificar la infraestructura interna del sistema, asegurando una comunicación fluida y eficiente con esos sistemas.
+4. Capa de Anticorrupción (ACL):
+* Uso: Se utiliza para aislar los diferentes contextos de dominio y proteger las interacciones entre sistemas que provienen de diferentes fuentes de datos o servicios.
+* Justificación: La ACL garantiza que los datos provenientes de sistemas externos, como las fuentes de datos o servicios de terceros, no interfieran ni contaminen el dominio interno del sistema. Además, asegura que solo los servicios autorizados interactúan con los datos según las reglas de negocio establecidas.
+
+**Puntos de Sensibilidad y Justificación:**
+1. Seguridad de los Datos:
+* Punto de Sensibilidad: El proceso de carga y procesamiento de datos médicos implica el manejo de información sensible, por lo que se debe garantizar que los datos se gestionen de acuerdo con regulaciones como HIPAA o GDPR.
+* Justificación: Los servicios de anonimización de datos y revisión automatizada de datos están diseñados para garantizar que no se expongan datos personales de los pacientes. Además, la ACL y los adaptadores aseguran que las interacciones con los sistemas externos no comprometan la seguridad de los datos internos.
+2. Escalabilidad y Flexibilidad:
+* Punto de Sensibilidad: El sistema debe manejar grandes volúmenes de imágenes médicas y metadatos provenientes de diversas fuentes, lo que implica una gran carga de trabajo (muchos Terabytes).
+* Justificación: La implementación de Pub/Sub permite que los servicios procesen los datos de manera asíncrona, lo que mejora la escalabilidad. Al desacoplar los servicios, el sistema puede crecer sin generar cuellos de botella, y el uso de eventos permite la reacción inmediata ante nuevas solicitudes de procesamiento.
 
 
 
