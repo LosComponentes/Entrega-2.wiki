@@ -23,6 +23,10 @@ Template de: https://www.studocu.com/cl/document/duoc-uc/arquitectura-de-softwar
 # Parte 2: Documentación de punto de vista de contexto
 
 
+[Diagrama Vista Contexto](https://github.com/user-attachments/assets/05401bb6-5cd4-4b6e-8ae2-eb7d16290ee5)
+
+### Decisiones de diseño y descripción 
+
 # Parte 3: Documentación de punto de vista de funcional
 
 ## Diagrama Componentes&Conector C&C
