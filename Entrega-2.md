@@ -23,14 +23,32 @@ Template de: https://www.studocu.com/cl/document/duoc-uc/arquitectura-de-softwar
 # Parte 2: Documentación de punto de vista de contexto
 
 
+![Diagrama Vista Contexto](https://github.com/user-attachments/assets/05401bb6-5cd4-4b6e-8ae2-eb7d16290ee5)
 [Diagrama Vista Contexto](https://github.com/user-attachments/assets/05401bb6-5cd4-4b6e-8ae2-eb7d16290ee5)
 
 ### Decisiones de diseño y descripción 
+
+* El sistema SaludTech se compone de múltiples componentes que permiten la gestión y procesamiento de datos médicos. El proceso se organiza en tres etapas principales: Ingestión de datos, procesamiento, seguridad y entrenamiento de datos, y disposición a usuarios finales.
+  1. Ingestión de datos: En esta etapa, los datos médicos son adquiridos desde fuentes externas de centros de salud como Dropbox, Google Drive y servidores de Data Centers. Estos datos incluyen información clínica que es crucial para la operación de la plataforma. Los datos (imágenes médicas y sus metadatos) se cargan a la nube para su posterior procesamiento y análisis.
+  2. Procesamiento, seguridad y entrenamiento de datos: En este tier, los datos se limpian, estandarizan y anonimizan conforme a los requisitos legales (como HIPAA y DICOM). Esta fase se asegura de que los datos sean tratados correctamente antes de ser utilizados para la extracción de características, ejecución de pipelines de procesamiento y entrenamiento de modelos IA. La carga de datos se realiza mediante procedimientos tanto automáticos.
+  3. Disposición a los usuarios finales: La última etapa del sistema se encarga de poner a disposición los resultados procesados y auditados a los usuarios a través de diferentes interfaces: usuario estándar, usuario pro y usuario enterprise. Además, incluye módulos para la gestión de cuentas, facturación y suscripciones, accesibles desde una Aplicación web.
+* Se eligió una arquitectura de microservicios para ofrecer escalabilidad y modularidad. Cada componente, como la carga de datos, limpieza, anonimización, procesamiento y disposición, se implementa como un microservicio independiente. Esto permite escalar cada servicio según las necesidades y facilita el mantenimiento del sistema, ya que los servicios pueden evolucionar de forma independiente sin afectar al resto.
+* El sistema emplea una capa de seguridad robusta, cumpliendo con normas como HIPAA y DICOM para proteger la privacidad y la seguridad de los datos médicos. Se asegura la anonimización de los datos sensibles, lo que protege la identidad de los pacientes. Además, se implementa un proceso para eliminar los archivos sensibles e innecesarios, reduciendo el riesgo de accesos no autorizados.
+* La implementación de sidecars, en el modelo, representa una manera sofisticada de segmentar nuestros microservicios para ampliar sus capacidades sin la necesidad de cambiar nuestro núcleo. No obstante, consideramos que puede implicar un alto costo en cuanto a la integración e integridad de los datos. 
+
+**Puntos de Sensibilidad**
+1. Privacidad y Seguridad de los Datos:
+  * Justificación: Los datos médicos son sensibles y requieren cumplir con normativas estrictas como HIPAA y DICOM. Cualquier error en la anonimización o filtración de datos podría resultar en consecuencias legales y éticas graves.
+2. Escalabilidad de la Aplicación Web:
+  * Justificación: Dado que los usuarios provienen de diferentes tipos de suscripción (estándar, pro, enterprise), es importante que la plataforma sea capaz de escalar y ofrecer una experiencia de usuario fluida independientemente de la carga del sistema.
+
+
 
 # Parte 3: Documentación de punto de vista de funcional
 
 ## Diagrama Componentes&Conector C&C
 
+![Diagrama Funcional C C (1)](https://github.com/user-attachments/assets/6eebdc6e-6211-4d4e-bdf8-f2d4697ed9d7)
 [Diagrama Funcional C C (1)](https://github.com/user-attachments/assets/6eebdc6e-6211-4d4e-bdf8-f2d4697ed9d7)
 
 ### Decisiones de diseño y descripción 
@@ -66,7 +84,7 @@ Template de: https://www.studocu.com/cl/document/duoc-uc/arquitectura-de-softwar
 * Punto de Sensibilidad: El sistema debe manejar grandes volúmenes de imágenes médicas y metadatos provenientes de diversas fuentes, lo que implica una gran carga de trabajo (muchos Terabytes).
 * Justificación: La implementación de Pub/Sub permite que los servicios procesen los datos de manera asíncrona, lo que mejora la escalabilidad. Al desacoplar los servicios, el sistema puede crecer sin generar cuellos de botella, y el uso de eventos permite la reacción inmediata ante nuevas solicitudes de procesamiento.
 
-## Vista de módulo
+## Diagrama Vista de módulo
 
 ![VistaModulo](https://github.com/user-attachments/assets/4517d67c-f7dc-4a58-a94c-a01d3b7f0b1b)
 [Vista de Modulo](https://github.com/user-attachments/assets/4517d67c-f7dc-4a58-a94c-a01d3b7f0b1b)
@@ -83,7 +101,7 @@ Esta estructura garantiza que el **dominio se mantenga independiente de cualquie
     Se adoptó el uso de **seedworks** en varias funcionalidades, permitiendo la reutilización de código en diferentes módulos, reduciendo la duplicación y asegurando que las reglas de negocio compartidas permanezcan centralizadas.
 2. **Segmentación modular del sistema**  
     Se estructuraron los módulos en **distintas áreas funcionales**, cada una diseñada para cumplir una responsabilidad específica dentro del sistema. Estas áreas incluyen:
-    - **Manejo de datos y monetización**
+    - **Gestión de datos y monetización**
     - **Seguridad por país**
     - **Indexación y distribución de datos**
     - **Entrenamiento y extracción de modelos de IA**
