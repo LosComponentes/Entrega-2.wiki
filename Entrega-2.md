@@ -129,3 +129,33 @@ Esta estructura garantiza que el **dominio se mantenga independiente de cualquie
 Este modelo arquitectónico permite un sistema altamente **modular, flexible y escalable**, donde cada módulo tiene una **alta cohesión y una separación clara de responsabilidades**.
 El uso de **DDD, seedworks y diseño orientado a eventos** permite que el sistema evolucione sin afectar otros componentes, asegurando una solución robusta y preparada para el crecimiento futuro.
 # Parte 4: Documentación de punto de vista de información
+
+![ModeloInfoFinal](https://github.com/user-attachments/assets/2c2a8e9c-15ab-44d9-9e7e-c7648cf40962)
+[Vista de Información](https://github.com/user-attachments/assets/2c2a8e9c-15ab-44d9-9e7e-c7648cf40962)
+
+
+**Decisiones de diseño y descripción​**
+
+En el diagrama encontramos una vista general y global de las agregaciones, objetos de valor y entidades. Contamos con 6 diferentes agregaciones a través de los diferentes sistemas (al menos los más representativos).​
+
+Usando las agregaciones, se espera preservar y mejorar la integridad de nuestros modelos, pues estamos agrupando objetos del dominio como una misma unidad. En nuestro caso en particular, contamos con las siguientes agregaciones:​
+
+* Imagen​
+    * Tiene como raíz "Imagen". De esta se heredan los diferentes tipos de imagen (Rayos X, Resonancia, Histopatología, Otros). Asimismo, esta se conecta con la metadata de la imagen y con el token de la imagen. Finalmente, la imagen es luego transformada en la Imagen Anonimizada, que a su vez cuenta con su metadata y su token.​
+
+* Data Partner​
+    * Tiene como raíz y único componente al Data Partner. Es este quien provee los datos. ​
+
+* Localización​
+    * Tiene como raíz la localización. La localización cuenta con un pais, que a su vez tiene un protocolo de seguridad para el manejo y la modificación de los datos. ​
+
+* Nube​
+    * Tiene como raíz y único componente a la Nube. Es aquí donde se guardan los datos. ​
+
+* Página Web​
+    * Tiene como raíz y único componente a la Página Web. Es aquí donde se muestran los datos a los diferentes tipos de usuarios. ​
+
+* Usuario.​
+    * Tiene como raíz a Usuario. De esta se heredan los tres diferentes tipos de usuarios (Standard, Pro y Enterprise)​
+
+Como planteado en el curso, seguimos usando las mejores práctias de DDD. Esamos evitando asociaciones fuertes entre objetos que no sean la raíz con otros objetos del negocio. ​
